@@ -42,8 +42,10 @@
   const dayKey = ts => { const d = new Date(ts); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`; };
 
   // ---- Phân loại tự động ----
-  const CATEGORIES = ['Ăn uống', 'Mua sắm', 'Đi lại', 'Hóa đơn', 'Lương', 'Lãi', 'Chuyển khoản', 'Thu khác', 'Chi khác'];
+  const CATEGORIES = ['Ăn uống', 'Mua sắm', 'Đi lại', 'Hóa đơn', 'Lương', 'Lãi', 'Rút tiền mặt', 'Phí ngân hàng', 'Chuyển khoản', 'Thu khác', 'Chi khác'];
   const RULES = [
+    [/^phi\b|\bphi (rut|chuyen|duy tri|sms|thuong nien|quan ly|giao dich|dich vu)|\bfee\b|sms banking|duy tri tai khoan|thuong nien/, 'Phí ngân hàng'],   // trước luật ATM để "Phí rút tiền mặt" vào đây
+    [/rut tien mat|\batm\b/, 'Rút tiền mặt'],   // gồm cả "Phí rút tiền mặt tại ATM"
     [/tra lai|lai suat/, 'Lãi'],
     [/luong|salary|thuong/, 'Lương'],
     [/petrolimex|xang|grab|gojek|be group|taxi|parking|gui xe/, 'Đi lại'],

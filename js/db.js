@@ -39,6 +39,17 @@ function orderTies(arr) {
   return out;
 }
 
+// Áp lại luật phân loại cho giao dịch chưa bị người dùng sửa tay (để luật mới có tác dụng với dữ liệu cũ)
+async function recategorize() {
+  let n = 0;
+  for (const t of await dbAll()) {
+    if (t.catAuto === false) continue;
+    const c = Core.categorize(t);
+    if (c !== t.category) { t.category = c; await dbPut(t); n++; }
+  }
+  return n;
+}
+
 async function reload() {
   RAW = await dbAll();
   ALL = orderTies(RAW.filter(t => !t.deleted).sort((a, b) => a.ts - b.ts || a.id - b.id));

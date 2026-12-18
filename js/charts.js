@@ -1,6 +1,9 @@
 'use strict';
 // Mỗi hàm nhận ctx = { T (giao dịch của kỳ), Y (đang xem năm?), y, m, sout } và trả về HTML.
 const NO_EXPENSE = '<div class="lbl">Chưa có khoản chi.</div>';
+// Khoản không có tên đối tác thì hiện theo danh mục thay vì "(không tên)"
+const NAMELESS = { 'Rút tiền mặt': 'Rút tiền mặt (ATM)', 'Phí ngân hàng': 'Phí ngân hàng' };
+const isNameless = n => n === '(không tên)' || Object.values(NAMELESS).includes(n);
 const spend = T => T.filter(t => t.amount < 0);
 
 // Tab 1: thu/chi theo ngày (xem tháng) hoặc theo tháng (xem năm)
@@ -85,8 +88,8 @@ function chartCats({ T, sout }) {
 // Top 5 đối tác chi nhiều nhất
 function chartTops({ T }) {
   const tp = {};
-  spend(T).forEach(t => { const n = t.cpName || '(không tên)'; tp[n] = (tp[n] || 0) - t.amount; });
+  spend(T).forEach(t => { const n = t.cpName || NAMELESS[t.category] || '(không tên)'; tp[n] = (tp[n] || 0) - t.amount; });
   const tl = Object.entries(tp).sort((a, b) => b[1] - a[1]).slice(0, 5);
   if (!tl.length) return NO_EXPENSE;
-  return tl.map(([n, v]) => `<a class="tp" data-n="${esc(n === '(không tên)' ? '' : n)}"><div class="row" style="justify-content:space-between"><span>${esc(n)}</span><span class="num">${VND(v)}</span></div><div class="bar"><i style="width:${v / tl[0][1] * 100}%"></i></div></a>`).join('');
+  return tl.map(([n, v]) => `<a class="tp" data-n="${esc(isNameless(n) ? '' : n)}"><div class="row" style="justify-content:space-between"><span>${esc(n)}</span><span class="num">${VND(v)}</span></div><div class="bar"><i style="width:${v / tl[0][1] * 100}%"></i></div></a>`).join('');
 }

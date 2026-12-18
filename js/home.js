@@ -5,6 +5,15 @@ function render() {
   renderHome(); renderList(); renderPartner();
 }
 
+// Số dư hiện tại: mặc định ẩn (mỗi lần mở app đều ẩn lại), bấm nút mắt để hiện
+let showBal = false, curBal = null;
+function renderBal() {
+  $('#bal').innerHTML = curBal == null ? '–' : showBal ? VND(curBal) + '<span class="cur">VND</span>' : '<span class="mask">••••••••••</span>';
+  const b = $('#balEye');
+  b.textContent = showBal ? '🙈' : '👁️'; b.setAttribute('aria-label', showBal ? 'Ẩn số dư' : 'Hiện số dư'); b.setAttribute('aria-pressed', showBal);
+}
+$('#balEye').onclick = () => { showBal = !showBal; renderBal(); };
+
 const sumIf = (T, pred) => T.filter(pred).reduce((s, t) => s + Math.abs(t.amount), 0);
 
 // Tab Tổng quan: tính số liệu của kỳ đang chọn (tháng hoặc năm), rồi giao cho từng biểu đồ trong charts.js
@@ -21,7 +30,7 @@ function renderHome() {
   document.querySelector('[data-p="mchart"]').textContent = Y ? 'Năm' : 'Tháng';
 
   const withBal = [...ALL].reverse().find(t => t.balance != null);
-  $('#bal').innerHTML = withBal ? VND(withBal.balance) + '<span class="cur">VND</span>' : '–';
+  curBal = withBal ? withBal.balance : null; renderBal();
   $('#balAt').textContent = withBal ? `Tại ${fmtDay(withBal.ts)} ${fmtTime(withBal.ts)}` : '';
   $('#sIn').textContent = '+' + VND(sin); $('#sOut').textContent = '−' + VND(sout);
   $('#sNet').innerHTML = `<span class="${net >= 0 ? 'in' : 'out'}">${net >= 0 ? '+' : '−'}${VND(net)}</span>`;

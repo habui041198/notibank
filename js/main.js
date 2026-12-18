@@ -15,4 +15,4 @@ const shift = d => { const [y, m] = month.split('-').map(Number); const n = view
 document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
 $('#mprev').onclick = () => shift(-1); $('#mnext').onclick = () => shift(1);
 
-(async () => { db = await open(); await reload(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {}); })();
+(async () => { db = await open(); await recategorize(); await reload(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {}); })();
