@@ -9,10 +9,10 @@ function render() {
 let showBal = false, curBal = null;
 function renderBal() {
   $('#bal').innerHTML = curBal == null ? '–' : showBal ? VND(curBal) + '<span class="cur">VND</span>' : '<span class="mask">••••••••••</span>';
-  const b = $('#balEye');
+  const b = $('#balEye'); if (!b) return;
   b.textContent = showBal ? '🙈' : '👁️'; b.setAttribute('aria-label', showBal ? 'Ẩn số dư' : 'Hiện số dư'); b.setAttribute('aria-pressed', showBal);
 }
-$('#balEye').onclick = () => { showBal = !showBal; renderBal(); };
+const eye = $('#balEye'); if (eye) eye.onclick = () => { showBal = !showBal; renderBal(); };
 
 const sumIf = (T, pred) => T.filter(pred).reduce((s, t) => s + Math.abs(t.amount), 0);
 

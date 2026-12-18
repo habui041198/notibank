@@ -1,4 +1,4 @@
-const V = 'notibank-v9', FILES = ['./', 'index.html', 'core.js', 'style.css', 'js/util.js', 'js/db.js', 'js/charts.js', 'js/home.js', 'js/list.js', 'js/partner.js', 'js/import.js', 'js/main.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const V = 'notibank-v10', FILES = ['./', 'index.html', 'core.js', 'style.css', 'js/util.js', 'js/db.js', 'js/charts.js', 'js/home.js', 'js/list.js', 'js/partner.js', 'js/import.js', 'js/main.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return c.put(f, r); })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
