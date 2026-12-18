@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NotiBank">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>NotiBank</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>NotiBank</h1><small id="cnt"></small></header>
+<main>
+  <!-- TỔNG QUAN -->
+  <section id="v-home" class="v on">
+    <div class="seg" id="viewSeg" style="margin-bottom:10px"><button class="on" data-v="month">Theo tháng</button><button data-v="year">Theo năm</button></div>
+    <div class="mon"><button id="mprev">‹</button><b id="mlabel"></b><button id="mnext">›</button></div>
+    <div class="hero">
+      <div class="lbl">Số dư hiện tại</div><div class="big num" id="bal">–</div><small id="balAt"></small>
+      <div class="stats">
+        <div><div class="lbl">Tiền vào</div><div class="num in" id="sIn">0</div></div>
+        <div><div class="lbl">Tiền ra</div><div class="num out" id="sOut">0</div></div>
+        <div><div class="lbl">Chênh lệch</div><div class="num" id="sNet"></div></div>
+      </div>
+    </div>
+    <div id="warnBox"></div>
+    <div class="card">
+      <div class="seg" data-g="g1"><button class="on" data-p="chart">Ngày</button><button data-p="balchart">Số dư</button><button data-p="wchart">Thứ</button><button data-p="mchart">Tháng</button></div>
+      <div class="pane on" id="chart"></div>
+      <div class="pane" id="balchart"></div>
+      <div class="pane" id="wchart"></div>
+      <div class="pane mchart" id="mchart"></div>
+    </div>
+    <div class="card">
+      <div class="seg" data-g="g2"><button class="on" data-p="cats">Chi theo danh mục</button><button data-p="tops">Top đối tác</button></div>
+      <div class="pane on" id="cats"></div>
+      <div class="pane" id="tops"></div>
+    </div>
+  </section>
+
+  <!-- GIAO DỊCH -->
+  <section id="v-list" class="v">
+    <input type="search" id="q" placeholder="Tìm nội dung, tên, số tiền…" style="margin-bottom:8px">
+    <div class="row wrap" style="margin-bottom:6px">
+      <button class="chip on" data-f="all">Tất cả</button><button class="chip" data-f="in">Vào</button><button class="chip" data-f="out">Ra</button>
+      <select id="fcat" style="width:auto;padding:6px 10px"></select>
+      <label class="row" style="font-size:14px;color:var(--mut)"><input type="checkbox" id="allm"> mọi tháng</label>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- ĐỐI TÁC -->
+  <section id="v-cp" class="v">
+    <input type="search" id="cpQ" placeholder="Tìm tên người chuyển khoản, ví dụ: Nguyễn Văn A" style="margin-bottom:8px">
+    <div class="row" style="margin-bottom:10px">
+      <select id="cpMode"><option value="all">Mọi thời gian</option><option value="month">Theo tháng</option><option value="year">Theo năm</option></select>
+      <select id="cpPeriod" hidden></select>
+    </div>
+    <div id="cpOut"></div>
+  </section>
+
+  <!-- NHẬP -->
+  <section id="v-add" class="v">
+    <div class="card">
+      <b>Nhập sao kê Excel</b><div class="lbl" style="margin:2px 0 8px">File .xlsx xuất từ VietinBank (Sao kê chi tiết giao dịch). Giao dịch trùng (theo mã giao dịch) sẽ được bỏ qua, không bị nhân đôi. Giao dịch đã xóa sẽ không hiện lại.</div>
+      <input type="file" id="file" accept=".xlsx">
+    </div>
+    <div class="card">
+      <b>Dữ liệu</b><div class="lbl" style="margin:2px 0 8px">Mọi dữ liệu chỉ lưu trong trình duyệt của máy này.</div>
+      <div class="row wrap">
+        <button class="btn sec" id="exCsv">Xuất CSV</button>
+        <button class="btn sec" id="exJson">Sao lưu JSON</button>
+        <label class="btn sec" style="display:inline-block">Khôi phục<input type="file" id="imJson" accept=".json" hidden></label>
+        <button class="btn dng" id="wipe">Xóa hết</button>
+      </div>
+    </div>
+  </section>
+</main>
+<nav>
+  <button class="on" data-v="home"><span class="ic">📊</span>Tổng quan</button><button data-v="list"><span class="ic">🧾</span>Giao dịch</button><button data-v="cp"><span class="ic">👥</span>Đối tác</button><button data-v="add"><span class="ic">📥</span>Nhập</button>
+</nav>
+
+<dialog id="dlg">
+  <div id="dBody"></div>
+</dialog>
+<div id="toast"></div>
+
+<script src="core.js"></script>
+<script src="js/util.js"></script>
+<script src="js/db.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/home.js"></script>
+<script src="js/list.js"></script>
+<script src="js/partner.js"></script>
+<script src="js/import.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
